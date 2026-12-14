@@ -29,13 +29,27 @@ export default function AccountPage() {
 
   return (
     <Shell title="Account">
-      <section className="card stack">
-        <h1>Billing</h1>
-        <p>$20 per month.</p>
-        <p className="muted">Status: {user?.subscribed ? "Active" : "Not subscribed"}{user?.subscriptionSource === "local-setup" ? " (local setup, no charge)" : ""}</p>
-        <p className="muted">Renews: {user?.renewalDate || "Not set"}</p>
-        <p className="muted">Applying paused: {user?.preferences?.paused || user?.subscriptionPaused ? "Yes" : "No"}</p>
-        <div className="row">
+      <section className="card stack panel">
+        <div className="page-head">
+          <p className="kicker">Account</p>
+          <h1>Billing</h1>
+          <p className="lead">$20 per month. Pause applying between recruiting seasons, or cancel from here.</p>
+        </div>
+        <div className="billing">
+          <div>
+            <span>Status</span>
+            <strong>{user?.subscribed ? "Active" : "Not subscribed"}{user?.subscriptionSource === "local-setup" ? " · local setup" : ""}</strong>
+          </div>
+          <div>
+            <span>Renews</span>
+            <strong>{user?.renewalDate || "Not set"}</strong>
+          </div>
+          <div>
+            <span>Applying</span>
+            <strong>{user?.preferences?.paused || user?.subscriptionPaused ? "Paused" : "On"}</strong>
+          </div>
+        </div>
+        <div className="actions">
           <button className="btn secondary" onClick={() => manage("pause")}>Pause between seasons</button>
           <button className="btn secondary" onClick={() => manage("resume")}>Resume applying</button>
           <button className="btn" onClick={() => manage("cancel")}>Cancel subscription</button>

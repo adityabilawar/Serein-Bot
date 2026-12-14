@@ -49,14 +49,22 @@ export default function OnboardingPage() {
   }
 
   const section = ONBOARDING[step - 1];
+  const progress = step === 0 ? 8 : Math.round((step / ONBOARDING.length) * 100);
 
   return (
     <Shell title="Onboarding">
       <section className="card stack">
+        <div className="steps-progress">
+          <span>{step === 0 ? "Profile" : `Step ${step} of ${ONBOARDING.length}`}</span>
+          <div className="progress-track" aria-hidden="true"><i style={{ width: `${progress}%` }} /></div>
+        </div>
         {step === 0 && (
           <>
-            <h1>Resume and LinkedIn</h1>
-            <p className="muted">Upload a resume and add a LinkedIn URL or export. The next questions ask only for what those do not already answer, and you confirm every field.</p>
+            <div className="page-head">
+              <p className="kicker">Onboarding</p>
+              <h1>Resume and LinkedIn</h1>
+              <p className="lead">Upload a resume and add a LinkedIn URL or export. The next questions ask only for what those do not already answer, and you confirm every field.</p>
+            </div>
             <form
               className="stack"
               onSubmit={(event) => {
@@ -73,15 +81,17 @@ export default function OnboardingPage() {
               <label>LinkedIn export, if you have one
                 <input name="linkedinExport" type="file" accept=".json,.txt,.csv,.zip" />
               </label>
-              <button className="btn" type="submit">Continue</button>
+              <button className="btn wide" type="submit">Continue</button>
             </form>
           </>
         )}
         {section && (
           <>
-            <p className="muted">Step {step} of {ONBOARDING.length}</p>
-            <h1>{section.title}</h1>
-            <p className="muted">{section.blurb}</p>
+            <div className="page-head">
+              <p className="kicker">Confirm answers</p>
+              <h1>{section.title}</h1>
+              <p className="lead">{section.blurb}</p>
+            </div>
             <div className="grid2">
               {section.fields.map((field) => (
                 <label key={field.id}>
@@ -110,7 +120,7 @@ export default function OnboardingPage() {
                 </label>
               ))}
             </div>
-            <div className="row">
+            <div className="actions">
               <button className="btn secondary" type="button" onClick={() => { save(false); setStep((value) => Math.max(0, value - 1)); }}>Back</button>
               {step < ONBOARDING.length ? (
                 <button className="btn" type="button" onClick={() => { save(false); setStep((value) => value + 1); }}>Save and continue</button>

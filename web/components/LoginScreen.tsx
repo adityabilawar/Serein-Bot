@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Brand } from "@/components/Gate";
 
 export function LoginScreen({
   auth0,
@@ -29,25 +30,28 @@ export function LoginScreen({
 
   return (
     <main className="shell">
-      <div className="top">
-        <div className="brand">Tech Job Apply <span>for CS students</span></div>
-      </div>
-      <section className="card stack">
-        <h1>Sign in to start</h1>
-        <p className="muted">Find internships and new-grad roles, then prepare applications from one profile.</p>
+      <header className="top">
+        <Brand title="for CS students" />
+      </header>
+      <section className="card stack panel">
+        <div className="page-head">
+          <p className="kicker">Sign in</p>
+          <h1>Start with one profile</h1>
+          <p className="lead">Find internships and new-grad roles, then prepare applications from the answers you confirm.</p>
+        </div>
         {missing.length > 0 && (
           <div className="notice">
             Setup is incomplete. Missing: {missing.join("; ")}. Data is stored in {storage === "supabase" ? "Supabase" : "a local file until Supabase is configured"}.
           </div>
         )}
         {auth0 ? (
-          <a className="btn" href="/api/auth/login" style={{ display: "inline-block", textDecoration: "none", width: "fit-content" }}>
+          <a className="btn wide" href="/api/auth/login">
             Continue with Auth0
           </a>
         ) : (
           <div className="stack">
-            <p>Auth0 is not configured, so production login is unavailable.</p>
-            <button className="btn" onClick={localContinue} disabled={busy}>
+            <p className="muted">Auth0 is not configured, so production login is unavailable.</p>
+            <button className="btn wide" onClick={localContinue} disabled={busy}>
               {busy ? "Starting…" : "Continue in local setup"}
             </button>
             <p className="muted">Local setup is for development. It is not an Auth0 login and does not charge a card.</p>

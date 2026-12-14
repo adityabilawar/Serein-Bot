@@ -82,24 +82,33 @@ export default function PreferencesPage() {
   return (
     <Shell title="Job preferences">
       <section className="card stack">
-        <h1>Which jobs to apply to</h1>
-        <p className="muted">Internship and new-grad roles in software, quant, product, and related CS work.</p>
-        <div className="pills">
-          {["internship", "new_grad"].map((level) => (
-            <button key={level} type="button" className={`pill ${levels.includes(level) ? "on" : ""}`} onClick={() => toggle(levels, level, setLevels)}>
-              {level === "internship" ? "Internship" : "New grad"}
-            </button>
-          ))}
+        <div className="page-head">
+          <p className="kicker">Preferences</p>
+          <h1>Which jobs to apply to</h1>
+          <p className="lead">Internship and new-grad roles in software, quant, product, and related CS work.</p>
         </div>
-        <div className="pills">
-          {families.map(([id, label]) => (
-            <button key={id} type="button" className={`pill ${picked.includes(id) ? "on" : ""}`} onClick={() => toggle(picked, id, setPicked)}>
-              {label}
+        <div className="stack">
+          <strong>Level</strong>
+          <div className="pills">
+            {["internship", "new_grad"].map((level) => (
+              <button key={level} type="button" className={`pill ${levels.includes(level) ? "on" : ""}`} onClick={() => toggle(levels, level, setLevels)}>
+                {level === "internship" ? "Internship" : "New grad"}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="stack">
+          <strong>Roles</strong>
+          <div className="pills">
+            {families.map(([id, label]) => (
+              <button key={id} type="button" className={`pill ${picked.includes(id) ? "on" : ""}`} onClick={() => toggle(picked, id, setPicked)}>
+                {label}
+              </button>
+            ))}
+            <button type="button" className={`pill ${includePm ? "on" : ""}`} onClick={() => setIncludePm(!includePm)}>
+              Product management
             </button>
-          ))}
-          <button type="button" className={`pill ${includePm ? "on" : ""}`} onClick={() => setIncludePm(!includePm)}>
-            Product management
-          </button>
+          </div>
         </div>
         <label>Country
           <select value={country} onChange={(event) => setCountry(event.target.value)}>
@@ -110,20 +119,17 @@ export default function PreferencesPage() {
         </label>
 
         <h2>How applying should work</h2>
-        <label>
-          <span>
-            <input type="radio" name="mode" checked={mode === "auto"} onChange={() => setMode("auto")} /> Apply automatically to matching jobs as soon as they appear
-          </span>
+        <label className="choice">
+          <input type="radio" name="mode" checked={mode === "auto"} onChange={() => setMode("auto")} />
+          <span>Apply automatically to matching jobs as soon as they appear</span>
         </label>
-        <label>
-          <span>
-            <input type="radio" name="mode" checked={mode === "approve"} onChange={() => setMode("approve")} /> Apply only after I approve suggestions
-          </span>
+        <label className="choice">
+          <input type="radio" name="mode" checked={mode === "approve"} onChange={() => setMode("approve")} />
+          <span>Apply only after I approve suggestions</span>
         </label>
-        <label>
-          <span>
-            <input type="radio" name="mode" checked={mode === "filter"} onChange={() => setMode("filter")} /> Filter first by location, pay, and company tier
-          </span>
+        <label className="choice">
+          <input type="radio" name="mode" checked={mode === "filter"} onChange={() => setMode("filter")} />
+          <span>Filter first by location, pay, and company tier</span>
         </label>
         <div className="grid2">
           <label>Location filter<input value={location} onChange={(event) => setLocation(event.target.value)} /></label>
@@ -135,7 +141,7 @@ export default function PreferencesPage() {
           <label>Role words to exclude<input value={roleExclusions} onChange={(event) => setRoleExclusions(event.target.value)} /></label>
         </div>
         <p className="muted">Pay is not in the job source. If you set a minimum, matching jobs are held for review instead of guessed.</p>
-        <button className="btn" onClick={save} disabled={busy}>{busy ? "Saving…" : "Save preferences"}</button>
+        <button className="btn wide" onClick={save} disabled={busy}>{busy ? "Saving…" : "Save preferences"}</button>
         {error && <p className="error">{error}</p>}
       </section>
     </Shell>

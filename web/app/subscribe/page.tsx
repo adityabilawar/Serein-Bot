@@ -47,16 +47,20 @@ export default function SubscribePage() {
 
   return (
     <Shell title="Subscription">
-      <section className="card stack">
-        <h1>$20 per month</h1>
-        <p className="muted">One monthly plan. Renews each month until you cancel from Account. No weekly plan and no credits.</p>
+      <section className="card stack panel">
+        <div className="page-head">
+          <p className="kicker">Subscription</p>
+          <h1>One plan, billed monthly</h1>
+          <div className="price"><strong>$20</strong><span className="muted">per month</span></div>
+          <p className="lead">Renews each month until you cancel from Account. No weekly plan and no credits.</p>
+        </div>
         {!stripeReady && (
           <div className="notice">
             STRIPE_SECRET_KEY is not set. Checkout cannot charge a card.
             {local ? " Local setup can continue without a payment so the rest of the product can be reviewed." : ""}
           </div>
         )}
-        <button className="btn" onClick={subscribe} disabled={busy || !data}>
+        <button className="btn wide" onClick={subscribe} disabled={busy || !data}>
           {busy ? "Working…" : stripeReady ? "Subscribe for $20/month" : local ? "Continue local setup without a charge" : "Stripe is not configured"}
         </button>
         {error && <p className="error">{error}</p>}

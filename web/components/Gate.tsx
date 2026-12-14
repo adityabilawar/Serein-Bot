@@ -20,19 +20,31 @@ export function useMe() {
   return { data, error, reload };
 }
 
+export function Brand({ title }: { title?: string }) {
+  return (
+    <div className="brand">
+      <span className="brand-mark" aria-hidden="true">TJ</span>
+      <div>
+        Tech Job Apply
+        {title ? <span> · {title}</span> : null}
+      </div>
+    </div>
+  );
+}
+
 export function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main className="shell">
-      <div className="top">
-        <div className="brand">Tech Job Apply <span>{title}</span></div>
-        <div className="row">
+      <header className="top">
+        <Brand title={title} />
+        <nav className="nav" aria-label="Account">
           <a href="/dashboard">Dashboard</a>
           <a href="/account">Account</a>
           <form action="/api/auth/logout" method="post">
             <button className="btn secondary" type="submit">Sign out</button>
           </form>
-        </div>
-      </div>
+        </nav>
+      </header>
       {children}
     </main>
   );
