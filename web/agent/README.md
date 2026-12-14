@@ -4,9 +4,10 @@ Serein-Bot is a macOS 14+ personal assistant. Its computer-use path observes a p
 
 This directory is the web-app adaptation of that loop:
 
-- `../lib/applier.ts` runs the same observe → fill → review → submit sequence against the local practice form at `/practice/apply`.
-- Employer URLs are refused. `ALLOW_REAL_APPLICATIONS` does not enable live submission in this build.
-- The dashboard computer-use panel shows the latest practice screenshot and step log.
-- Serein itself cannot run on this Linux host. A later Mac worker can reuse the same profile answers and the same refusal to submit when review is required.
+- `../lib/applier.ts` opens the job `apply_url`, observes the form, fills only confirmed onboarding answers, and submits when automatic mode or an approval allows it.
+- A login, captcha, or unconfirmed required answer stops the run and marks the job needs attention.
+- Submitted is recorded only after a confirmation is seen.
+- Local practice and fixture pages can be submitted. Real employer hosts are filled, then held, unless `ALLOW_REAL_APPLICATIONS=true`.
+- The dashboard computer-use panel shows the latest screenshot and step log.
 
 See `serein-apply-map.md` for the mapping.

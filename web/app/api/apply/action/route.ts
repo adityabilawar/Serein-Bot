@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { practiceAnswers, runPracticeApplication } from "@/lib/applier";
 import { isResponse, requireSubscribed } from "@/lib/guard";
+import { applyToJob } from "@/lib/pipeline";
 import { saveUser } from "@/lib/store";
 
 export async function POST(request: NextRequest) {
@@ -17,7 +18,7 @@ export async function POST(request: NextRequest) {
       user.session.steps.push({ at: new Date().toISOString(), action: "pause", detail: "Paused from the computer-use screen." });
       user.session.updatedAt = new Date().toISOString();
     }
-    if (app && app.status === "in_progress") {
+    if (app && (app.status === "in_progress" || app.status === "needs_attention" || app.status === "prepared")) {
       app.status = "needs_attention";
       app.reason = "Paused from the computer-use screen.";
       app.updatedAt = new Date().toISOString();
@@ -45,13 +46,12 @@ export async function POST(request: NextRequest) {
   }
 
   if (body.action === "approve" && app) {
-    if (app.practice) {
+    if (app.practice && app.applyUrl.includes("/practice/apply")) {
       const session = await runPracticeApplication(user, app.title, { submitIfAllowed: true, forceSubmit: true, applicationId: app.id });
-      // Approval explicitly allows the practice submit even when the saved mode is review-first.
       user.session = session;
-      app.status = session.status === "submitted" || session.status === "needs_attention" ? session.status : "needs_attention";
       if (session.status !== "submitted") {
         app.status = "needs_attention";
+        app.confirmed = false;
         app.reason = session.steps.at(-1)?.detail || "Practice approval could not confirm submission.";
       } else {
         app.status = "submitted";
@@ -64,13 +64,9 @@ export async function POST(request: NextRequest) {
       await saveUser(user);
       return NextResponse.json({ ok: true, status: app.status });
     }
-    app.status = "prepared";
-    app.confirmed = false;
-    app.reason = "Approved and prepared from confirmed answers. Not marked submitted, because no employer confirmation was received and live submission is disabled.";
-    app.answersSent = practiceAnswers(user);
-    app.updatedAt = new Date().toISOString();
+    await applyToJob(user, app, { approved: true });
     await saveUser(user);
-    return NextResponse.json({ ok: true, status: app.status });
+    return NextResponse.json({ ok: true, status: app.status, reason: app.reason });
   }
 
   return NextResponse.json({ error: "Unknown action." }, { status: 400 });

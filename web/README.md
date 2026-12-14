@@ -19,7 +19,7 @@ Missing credentials leave the app in a setup state. When Auth0 is not configured
 
 ## Safety
 
-The background applier fills a local practice form only. It does not submit applications to real employers.
+The background applier opens an application URL, fills confirmed answers, and submits when the mode allows it. Verification uses the local practice form and saved fixture pages. Real employer hosts are not submitted unless `ALLOW_REAL_APPLICATIONS=true`.
 
 ## Data
 

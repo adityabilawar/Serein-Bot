@@ -118,7 +118,7 @@ export default function DashboardPage() {
 
           <section className="card stack">
             <h2>Computer-use screen</h2>
-            <p className="muted">Shows the background applier filling a local practice form. Employer sites are not opened.</p>
+            <p className="muted">Shows the background applier opening an application page, filling confirmed answers, and stopping when a login, captcha, or missing answer appears.</p>
             <div className="screen">
               {screen?.screenshot ? <img src={screen.screenshot} alt="Current application form" /> : <p style={{ color: "#ddd", padding: 16 }}>No run yet.</p>}
             </div>
@@ -130,6 +130,19 @@ export default function DashboardPage() {
             <div className="row">
               <button className="btn" onClick={practice} disabled={busy}>{busy ? "Running…" : "Run a practice application"}</button>
               <button className="btn secondary" onClick={search} disabled={busy}>Find matching jobs</button>
+              <button className="btn secondary" disabled={busy} onClick={async () => {
+                setBusy(true);
+                const response = await fetch("/api/apply/fixtures", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ approved: true }),
+                });
+                const json = await response.json();
+                setBusy(false);
+                setNote(json.note || json.error || "");
+                await reload();
+                await loadScreen();
+              }}>Run saved fixture applications</button>
               <button className="btn secondary" onClick={() => act("pause", attention[0]?.id || progress[0]?.id)}>Pause this application</button>
               <button className="btn secondary" onClick={() => act("skip", attention[0]?.id || progress[0]?.id)}>Skip this application</button>
             </div>
