@@ -29,11 +29,3 @@ node_modules/
 work/
 Library/
 .DS_Store
-
-# Tech Job Apply web app
-web/node_modules/
-web/.next/
-web/.data/
-web/.env.local
-web/tsconfig.tsbuildinfo
-web/next-env.d.ts
